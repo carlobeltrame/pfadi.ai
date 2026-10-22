@@ -11,7 +11,7 @@ $dotenv->load();
 $supabase = new PHPSupabase\Service($_ENV['SUPABASE_API_KEY'], $_ENV['SUPABASE_PROJECT_URL']);
 
 $client = OpenAI::factory()
-    ->withApiKey($_ENV['OPENAI_API_KEY'])
+    ->withApiKey($_ENV['LLM_API_KEY'])
     ->withHttpClient(new \GuzzleHttp\Client(['timeout' => 120, 'connect_timeout' => 120]))
     ->make();
 

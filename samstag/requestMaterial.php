@@ -8,7 +8,7 @@ $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
 $client = OpenAI::factory()
-    ->withApiKey($_ENV['OPENAI_API_KEY'])
+    ->withApiKey($_ENV['LLM_API_KEY'])
     ->withHttpClient(new \GuzzleHttp\Client(['timeout' => 120, 'connect_timeout' => 120]))
     ->make();
 
@@ -35,7 +35,7 @@ function calculateCost($usage) {
         'gpt-3.5-turbo-16k-0613' => [ 'input' => 3, 'output' => 4 ],
         'gpt-3.5-turbo-0301' => [ 'input' => 1.5, 'output' => 2 ],
     ];
-    $cost = $costs[$_ENV['OPENAI_MODEL_NAME']] ?? $costs['gpt-4-0125-preview'];
+    $cost = $costs[$_ENV['LLM_MODEL_NAME']] ?? $costs['gpt-4-0125-preview'];
 
     $inputTokens = $usage->promptTokens ?? 0;
     $outputTokens = $usage->completionTokens ?? 0;
@@ -244,7 +244,7 @@ Liste nun alles nötige Material für folgendes Programm auf. Gib ausschliesslic
 ];
 
 $stream = $client->chat()->createStreamed([
-    'model' => $_ENV['OPENAI_MODEL_NAME'],
+    'model' => $_ENV['LLM_MODEL_NAME'],
     'messages' => $messages,
     'max_tokens' => 2048,
     'stream_options' => [ 'include_usage' => true ],
